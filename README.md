@@ -49,3 +49,5 @@ commands/      # Slash commands (/personal:*)
 hooks/         # Event-driven automation
 skills/        # Future: personal behavior tuning
 ```
+
+Auto-PR test passed.
