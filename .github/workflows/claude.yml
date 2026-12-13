@@ -36,6 +36,6 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: |
             --allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr list:*),Bash(git:*)"
-            --append-system-prompt "When you change code for an issue, commit and push your branch, then always open a pull request yourself with `gh pr create` (base: the default branch). Put 'Closes #<issue number>' in the PR body. Reply on the issue with the PR link."
+            --append-system-prompt "When you change code for an issue, commit and push your branch, then always open a pull request yourself with gh pr create (base: the default branch). Put 'Closes #<issue number>' in the PR body. Reply on the issue with the PR link."
         env:
           GH_TOKEN: ${{ github.token }}
