@@ -1,21 +1,28 @@
 # Personal Agents Project
 
-Multi-agent system for personal development tasks using Claude Code's native subagent system.
+Personal Claude Code plugin (`personal`): specialist subagents, slash commands, and hooks, loaded into every session via `--plugin-dir` (see README.md for setup).
 
 ## Architecture
 
-Claude Code itself acts as the orchestrator. Specialist subagents in `.claude/agents/` are delegated to as needed:
+Claude Code itself acts as the orchestrator. Specialist subagents in `agents/` are delegated to as needed:
 
 - **researcher**: Information gathering, web search, data analysis, source verification
 - **coder**: Code implementation, debugging, and refactoring
 - **fact-checker**: Verification and validation
 - **writer**: Content creation and documentation
+- **planner**: Breaking down goals, roadmaps, and designing an approach before implementation
+- **tester**: Writing tests, evaluating coverage, end-to-end validation
+- **wiki**: Managing the personal knowledge wiki (ingest, query, lint)
 
-For planning, use Claude Code's built-in `/plan` mode.
+## Layout
 
-## Usage
-
-Run Claude Code from this directory and describe what you need. Claude will coordinate specialists automatically, or you can invoke them directly.
+- `agents/`: subagent definitions
+- `commands/`: slash commands, namespaced as `/personal:*`
+- `hooks/`: SessionStart hook (agent list, Monday wiki-lint reminder)
+- `wiki/`: personal knowledge wiki; see `wiki/CLAUDE.md`. Its content is gitignored, only the scaffold is tracked
+- `scripts/`: dependency installer and the YouTube TV picture-in-picture launcher
+- `.claude-plugin/`: plugin manifest and local marketplace manifest
+- `docs/superpowers/`: design specs and implementation plans
 
 ## Examples
 
@@ -27,9 +34,3 @@ claude "research FastAPI, write example code, verify best practices, and create 
 claude "have the researcher look into X"
 claude "have the coder write a REST API"
 ```
-
-## Future Extensions
-
-- Add MCP (Model Context Protocol) servers for enhanced capabilities
-- Add more specialized agents as needed
-- Configure custom tools per agent
